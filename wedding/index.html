@@ -1268,6 +1268,25 @@ label{color:#42627d}
 .summary-page .summary-templates h2{font:600 21px 'Playfair Display',serif;color:#f7e7bf;margin:0 0 8px}
 .summary-page .summary-templates p{color:#d0cbd1;line-height:1.7;margin:0 0 16px}
 @media(max-width:700px){.summary-page .summary-hero{padding:23px 20px}.summary-page .summary-hero h2{font-size:23px}.summary-page .summary-stats{grid-template-columns:1fr;gap:11px}.summary-page .summary-stat-card{min-height:94px;padding:16px 18px}.summary-page .summary-stat-card .stat{font-size:29px}.summary-page .summary-templates{padding:19px}}
+
+/* FIX FINAL: warna berbeda pada tiga kartu statistik Ringkasan pelanggan */
+#content .summary-page .summary-stats > .summary-stat-card:nth-of-type(1){
+ background:linear-gradient(135deg,#dceeff 0%,#b9dcff 100%) !important;
+ border:1px solid #8fc4f0 !important;color:#18324d !important
+}
+#content .summary-page .summary-stats > .summary-stat-card:nth-of-type(2){
+ background:linear-gradient(135deg,#dcf8e9 0%,#b9ebd0 100%) !important;
+ border:1px solid #86d2aa !important;color:#174b32 !important
+}
+#content .summary-page .summary-stats > .summary-stat-card:nth-of-type(3){
+ background:linear-gradient(135deg,#ffefd9 0%,#ffdbad 100%) !important;
+ border:1px solid #eac18a !important;color:#603b19 !important
+}
+#content .summary-page .summary-stats > .summary-stat-card > span{color:#344253 !important;font-weight:800 !important}
+#content .summary-page .summary-stats > .summary-stat-card .stat{color:#18324d !important;text-shadow:none !important}
+#content .summary-page .summary-stats > .summary-stat-card:nth-of-type(2) .stat{color:#174b32 !important}
+#content .summary-page .summary-stats > .summary-stat-card:nth-of-type(3) .stat{color:#603b19 !important}
+
 </style>
 
 <link rel="manifest" href="./manifest.json">

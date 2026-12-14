@@ -1287,6 +1287,27 @@ label{color:#42627d}
 #content .summary-page .summary-stats > .summary-stat-card:nth-of-type(2) .stat{color:#174b32 !important}
 #content .summary-page .summary-stats > .summary-stat-card:nth-of-type(3) .stat{color:#603b19 !important}
 
+
+/* Ringkasan: seluruh kartu statistik menggunakan warna gold seragam */
+#content .summary-page .summary-stats > .summary-stat-card,
+#content .summary-page .summary-stats > .summary-stat-card:nth-of-type(1),
+#content .summary-page .summary-stats > .summary-stat-card:nth-of-type(2),
+#content .summary-page .summary-stats > .summary-stat-card:nth-of-type(3){
+ background:linear-gradient(135deg,#fff0c2 0%,#e8c66f 52%,#d5a94b 100%) !important;
+ border:1px solid #c99b3c !important;
+ color:#38290d !important;
+ box-shadow:0 10px 24px rgba(111,78,20,.16) !important
+}
+#content .summary-page .summary-stats > .summary-stat-card > span{
+ color:#594315 !important;font-weight:800 !important
+}
+#content .summary-page .summary-stats > .summary-stat-card .stat{
+ color:#38290d !important;text-shadow:none !important
+}
+#content .summary-page .summary-stats > .summary-stat-card:hover{
+ box-shadow:0 14px 28px rgba(111,78,20,.23) !important
+}
+
 </style>
 
 <link rel="manifest" href="./manifest.json">

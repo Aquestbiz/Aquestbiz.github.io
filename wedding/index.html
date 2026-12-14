@@ -1239,6 +1239,23 @@ label{color:#42627d}
 #adminApp[data-theme="light"] .admin-sidebar-actions .admin-logout-btn{background:#fff1ef;border-color:#f0d2ce;color:#a5444e}
 @media(max-width:850px){.admin-sidebar-actions{margin-top:16px;padding-top:14px}.admin-sidebar-actions .btn{min-height:46px}}
 
+
+/* Ringkasan pelanggan: kontras teks ditingkatkan agar nyaman dibaca */
+.summary-page{color:#f4f1ea}
+.summary-page .heading h1{color:#fff8e9}
+.summary-page .heading p,.summary-page .heading .muted{color:#c9c3b8!important}
+.summary-page .summary-hero{background:linear-gradient(120deg,#fff9ec 0%,#f4e7c9 58%,#e7d3a8 100%);border:1px solid #d8c18e;box-shadow:0 14px 34px #0003}
+.summary-page .summary-hero h2{color:#292315}
+.summary-page .summary-hero p{color:#514735!important;line-height:1.75;max-width:760px}
+.summary-page .summary-hero .btn.primary{background:linear-gradient(120deg,#292315,#514126);color:#fff8e9;border:1px solid #79633b}
+.summary-page .summary-stats{gap:16px}
+.summary-page .summary-stat-card{background:linear-gradient(145deg,#fffdf7,#eee7d8);border:1px solid #d8cfbd;box-shadow:0 9px 24px #0002;color:#292a30;font-weight:700;min-height:112px}
+.summary-page .summary-stat-card>span{display:block;color:#53515a;font-size:14px;font-weight:700;letter-spacing:.1px}
+.summary-page .summary-stat-card .stat{color:#263d56;font:700 32px 'DM Sans',sans-serif;margin-top:9px;line-height:1.1}
+.summary-page .summary-templates{margin-top:30px;padding:22px 24px;border:1px solid #3b3a40;border-radius:16px;background:linear-gradient(145deg,#1b1b20,#131317)}
+.summary-page .summary-templates h2{font:600 21px 'Playfair Display',serif;color:#f7e7bf;margin:0 0 8px}
+.summary-page .summary-templates p{color:#d0cbd1;line-height:1.7;margin:0 0 16px}
+@media(max-width:700px){.summary-page .summary-hero{padding:23px 20px}.summary-page .summary-hero h2{font-size:23px}.summary-page .summary-stats{grid-template-columns:1fr;gap:11px}.summary-page .summary-stat-card{min-height:94px;padding:16px 18px}.summary-page .summary-stat-card .stat{font-size:29px}.summary-page .summary-templates{padding:19px}}
 </style>
 
 <link rel="manifest" href="./manifest.json">
@@ -1520,7 +1537,7 @@ $('adminNavMenu').onclick=e=>{const b=e.target.closest('[data-admin-page]');if(b
 $('switchCustomer').onclick=()=>{closeAdminMenu();if(isAdmin){$('adminApp').classList.add('hide');$('app').classList.remove('hide');go('home')}};
 $('adminLogout').onclick=()=>{closeAdminMenu();auth.signOut()};
 async function adminGo(page){if(!isAdmin){toast('Akses admin tidak tersedia.');return}$$('[data-admin-page]').forEach(b=>b.classList.toggle('active',b.dataset.adminPage===page));try{if(page==='overview')await adminOverview();if(page==='payments')await adminPayments();if(page==='users')await adminUsers();if(page==='invitations')await adminInvitations();if(page==='rsvps')await adminRsvps();if(page==='templates')await adminTemplates();if(page==='settings')await adminSettings()}catch(e){$('adminContent').innerHTML='<div class="card">Gagal memuat panel: '+esc(e.message)+'. Periksa aturan Firebase.</div>'}}
-async function home(){const s=await db.ref('invitations/'+user.uid).once('value'),a=Object.values(s.val()||{});$('content').innerHTML=heading('Ringkasan','Selamat datang di ruang kerja undangan digital Anda.')+'<section class="hero"><h2>Hari istimewa, dibuat lebih berkesan.</h2><p class="muted">Buat undangan pernikahan digital yang elegan, bagikan tautan kepada keluarga dan sahabat, lalu kelola konfirmasi kehadiran dalam satu tempat.</p><button class="btn primary" id="createHome">＋ Buat undangan</button></section><div class="grid"><div class="card">Total undangan<div class="stat">'+a.length+'</div></div><div class="card">Sudah terbit<div class="stat">'+a.filter(x=>x.status==='published').length+'</div></div><div class="card">Menunggu proses<div class="stat">'+a.filter(x=>x.status!=='published').length+'</div></div></div><h2 style="font:600 21px Playfair Display;margin-top:30px">Mulai dari template pilihan</h2><p class="muted">Pilih desain, lengkapi informasi acara, lalu lanjutkan ke pembayaran.</p><button class="btn primary" id="browseTemplates">Lihat template</button>';$('createHome').onclick=()=>openEditor();$('browseTemplates').onclick=()=>go('templates')}
+async function home(){const s=await db.ref('invitations/'+user.uid).once('value'),a=Object.values(s.val()||{});$('content').innerHTML='<div class="summary-page">'+heading('Ringkasan','Selamat datang di ruang kerja undangan digital Anda.')+'<section class="hero summary-hero"><h2>Hari istimewa, dibuat lebih berkesan.</h2><p>Buat undangan pernikahan digital yang elegan, bagikan tautan kepada keluarga dan sahabat, lalu kelola konfirmasi kehadiran dalam satu tempat.</p><button class="btn primary" id="createHome">＋ Buat undangan</button></section><div class="grid summary-stats"><div class="card summary-stat-card"><span>Total undangan</span><div class="stat">'+a.length+'</div></div><div class="card summary-stat-card"><span>Sudah terbit</span><div class="stat">'+a.filter(x=>x.status==='published').length+'</div></div><div class="card summary-stat-card"><span>Menunggu proses</span><div class="stat">'+a.filter(x=>x.status!=='published').length+'</div></div></div><section class="summary-templates"><h2>Mulai dari template pilihan</h2><p>Pilih desain, lengkapi informasi acara, lalu lanjutkan ke pembayaran.</p><button class="btn primary" id="browseTemplates">Lihat template</button></section></div>';$('createHome').onclick=()=>openEditor();$('browseTemplates').onclick=()=>go('templates')}
 function templatesPage(){
  const available=templates.filter(t=>t.active!==false),empty=!available.length;
  const categoryOf=t=>{const s=String(t.style||'').toLowerCase();if(/islam|signature/.test(s))return 'Islamic';if(/floral|garden|rose/.test(s))return 'Floral';if(/romantic|rose/.test(s))return 'Romantic';if(/minimal|silver|classic/.test(s))return 'Minimalist';return 'Elegant'};

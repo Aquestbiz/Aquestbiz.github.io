@@ -1240,6 +1240,18 @@ label{color:#42627d}
 @media(max-width:850px){.admin-sidebar-actions{margin-top:16px;padding-top:14px}.admin-sidebar-actions .btn{min-height:46px}}
 
 
+
+/* Ringkasan: kartu statistik memakai palet cerah berbeda dengan teks gelap */
+.summary-page .summary-stat-card{color:#202631;border-width:1px;box-shadow:0 10px 24px #0002;transition:transform .22s ease,box-shadow .22s ease}
+.summary-page .summary-stat-card:nth-child(1){background:linear-gradient(135deg,#e5f2ff,#c8e3ff);border-color:#a9cfee}
+.summary-page .summary-stat-card:nth-child(2){background:linear-gradient(135deg,#e1f7ec,#c4ead7);border-color:#a6d9bf}
+.summary-page .summary-stat-card:nth-child(3){background:linear-gradient(135deg,#fff0dc,#ffdfb5);border-color:#edc99b}
+.summary-page .summary-stat-card>span{color:#354253;font-weight:700}
+.summary-page .summary-stat-card .stat{color:#172b43;text-shadow:none}
+.summary-page .summary-stat-card:nth-child(2) .stat{color:#174a35}
+.summary-page .summary-stat-card:nth-child(3) .stat{color:#653b18}
+.summary-page .summary-stat-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px #0003}
+
 /* Ringkasan pelanggan: kontras teks ditingkatkan agar nyaman dibaca */
 .summary-page{color:#f4f1ea}
 .summary-page .heading h1{color:#fff8e9}
